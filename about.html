@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จุดกำเนิดแห่งเวทมนตร์ — โปรเจกต์ประวัติศาสตร์มิกกี้เมาส์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#181512;
+    --paper:#FBF3E3;
+    --paper-2:#F3E8D0;
+    --red:#C81D25;
+    --red-deep:#8F1319;
+    --gold:#F0AE3C;
+    --muted:#7A6F5E;
+    --line: rgba(24,21,18,0.14);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Sarabun', sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{ font-family:'Chonburi', 'Sarabun', sans-serif; font-weight:400; }
+
+  /* ---------- sprocket / filmstrip motif ---------- */
+  .sprocket-strip{
+    display:flex;
+    gap:14px;
+    padding:10px 24px;
+    background:var(--ink);
+  }
+  .sprocket-strip span{
+    width:10px; height:10px;
+    background:var(--paper);
+    border-radius:2px;
+    flex:0 0 auto;
+    opacity:.85;
+  }
+
+  /* ---------- header / hero ---------- */
+  header{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(200,29,37,0.35), transparent 55%),
+      var(--ink);
+    color:var(--paper);
+    padding:74px 24px 96px;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:760px;
+    margin:0 auto;
+    text-align:center;
+    position:relative;
+    z-index:2;
+  }
+  .ticket-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--gold);
+    color:var(--ink);
+    padding:8px 20px;
+    border-radius:999px;
+    font-size:0.85rem;
+    letter-spacing:.06em;
+    font-weight:600;
+    margin-bottom:26px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .ticket-badge::before, .ticket-badge::after{
+    content:"●";
+    color:var(--red-deep);
+    font-size:.6rem;
+  }
+  header h1{
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    color:var(--paper);
+    margin:0 0 18px;
+    line-height:1.25;
+    text-shadow: 3px 3px 0 rgba(200,29,37,0.5);
+  }
+  header p{
+    font-size:1.15rem;
+    font-weight:300;
+    color:#D8CFC0;
+    max-width:560px;
+    margin:0 auto;
+  }
+  /* decorative circles evoking a classic "ears" silhouette — simple geometric shapes, not artwork */
+  .ears-deco{
+    position:absolute;
+    top:-60px; right:-40px;
+    width:260px; height:260px;
+    z-index:1;
+    opacity:.9;
+  }
+  .ears-deco svg{ width:100%; height:100%; }
+
+  /* ---------- layout shell ---------- */
+  .container{
+    max-width:880px;
+    margin:-56px auto 0;
+    padding:0 20px 60px;
+    position:relative;
+    z-index:10;
+  }
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:38px 40px;
+    border-radius:var(--radius);
+    box-shadow:0 14px 34px rgba(24,21,18,0.08);
+    margin-bottom:28px;
+  }
+  .card .eyebrow{
+    display:inline-block;
+    font-size:.8rem;
+    letter-spacing:.12em;
+    color:var(--red);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .card h2{
+    font-size:1.55rem;
+    color:var(--ink);
+    margin:0 0 18px;
+    border-bottom:3px solid var(--gold);
+    display:inline-block;
+    padding-bottom:6px;
+  }
+  .card p{ margin:0 0 14px; text-align:left; color:#3a352d; }
+  .card p:last-child{ margin-bottom:0; }
+  .card strong{ color:var(--red-deep); }
+
+  /* ---------- filmstrip timeline (signature element) ---------- */
+  .filmstrip{
+    position:relative;
+    margin-top:26px;
+    padding-left:26px;
+    border-left:3px dashed var(--gold);
+  }
+  .frame{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px;
+    margin-bottom:18px;
+  }
+  .frame:last-child{ margin-bottom:0; }
+  .frame::before{
+    content: attr(data-frame);
+    position:absolute;
+    left:-42px;
+    top:50%;
+    transform:translateY(-50%);
+    width:28px; height:28px;
+    border-radius:50%;
+    background:var(--red);
+    color:var(--paper);
+    font-family:'Chonburi', sans-serif;
+    font-size:.8rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .frame h3{
+    font-size:1.05rem;
+    color:var(--ink);
+    margin:0 0 8px;
+    font-family:'Sarabun', sans-serif;
+    font-weight:700;
+  }
+  .frame p{ margin:0; font-size:.98rem; color:#4a4436; }
+
+  /* ---------- feature list ---------- */
+  .feature-list{
+    list-style:none;
+    margin:18px 0 0;
+    padding:0;
+    display:grid;
+    gap:14px;
+  }
+  .feature-list li{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    background:var(--paper-2);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .feature-list .icon{
+    flex:0 0 auto;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--red);
+    color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1rem;
+  }
+  .feature-list strong{ display:block; color:var(--ink); margin-bottom:2px; }
+  .feature-list span.desc{ color:var(--muted); font-size:.95rem; }
+
+  footer{
+    background:var(--ink);
+    color:#B9AF9C;
+    text-align:center;
+    padding:34px 20px;
+    font-size:.9rem;
+  }
+  footer .heart{ color:var(--red); font-weight:700; }
+
+  @media (max-width:640px){
+    .card{ padding:28px 24px; }
+    .ears-deco{ display:none; }
+    .filmstrip{ padding-left:20px; }
+    .frame::before{ left:-34px; width:24px; height:24px; font-size:.7rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="sprocket-strip">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header>
+    <div class="ears-deco" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="34" fill="#C81D25" opacity="0.55"/>
+        <circle cx="140" cy="55" r="26" fill="#F0AE3C" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div class="ticket-badge">PROPOSAL · เอกสารนำเสนอโปรเจกต์</div>
+      <h1>จุดกำเนิดแห่งเวทมนตร์</h1>
+      <p>เรื่องราวความเป็นมาและแรงบันดาลใจเบื้องหลังเว็บไซต์ประวัติศาสตร์มิกกี้เมาส์ ตั้งแต่ภาพร่างแรกบนขบวนรถไฟ จนถึงตำนานที่ยังมีชีวิตอยู่ทุกวันนี้</p>
+    </div>
+  </header>
+
+  <div class="sprocket-strip">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="container">
+
+    <!-- ส่วนที่ 1: ที่มาและวัตถุประสงค์ -->
+    <div class="card">
+      <span class="eyebrow">01 · ที่มาของโปรเจกต์</span>
+      <h2>ทำไมต้องเป็น "มิกกี้เมาส์"?</h2>
+      <p>เว็บไซต์นี้เกิดจากความหลงใหลในตัวละครระดับตำนานของโลกอย่าง <strong>มิกกี้เมาส์</strong> ซึ่งไม่ได้เป็นเพียงการ์ตูนสำหรับเด็ก แต่คือสัญลักษณ์แห่งความหวังและจินตนาการ จุดเริ่มต้นของอาณาจักรความบันเทิงที่ครองใจผู้คนทั่วโลกมาตั้งแต่ปี ค.ศ. 1928</p>
+      <p>วัตถุประสงค์หลักคือการรวบรวมและนำเสนอประวัติศาสตร์อันเป็นจุดเปลี่ยนสำคัญของวงการแอนิเมชัน เพื่อให้ผู้เข้าชมเข้าใจเบื้องหลังความสำเร็จและอุปสรรค กว่าจะมาเป็นหนูน้อยกางเกงแดงที่ทุกคนรักในปัจจุบัน</p>
+    </div>
+
+    <!-- ส่วนที่ 2: ไทม์ไลน์ประวัติศาสตร์ -->
+    <div class="card">
+      <span class="eyebrow">02 · เบื้องหลังตำนาน</span>
+      <h2>จากวิกฤต สู่โอกาส</h2>
+      <p>ก่อนมิกกี้จะถือกำเนิด วอลต์ ดิสนีย์ เคยสูญเสียลิขสิทธิ์ตัวการ์ตูน "ออสวอลด์ เดอะ ลักกี้ แรบบิท" ให้กับผู้จัดจำหน่าย เหตุการณ์นั้นกลายเป็นแรงผลักดันสำคัญที่ทำให้เขาร่างตัวละครหนูขึ้นมาใหม่ระหว่างเดินทางกลับบ้านด้วยรถไฟ</p>
+
+      <div class="filmstrip">
+        <div class="frame" data-frame="①">
+          <h3>Steamboat Willie · 1928</h3>
+          <p>การเปิดตัวอย่างเป็นทางการครั้งแรก และเป็นภาพยนตร์การ์ตูนเรื่องแรกของโลกที่ซิงโครไนซ์เสียงเข้ากับภาพได้อย่างสมบูรณ์แบบ</p>
+        </div>
+        <div class="frame" data-frame="②">
+          <h3>จาก "มอร์ติเมอร์" สู่ "มิกกี้"</h3>
+          <p>เดิมทีตัวละครถูกตั้งชื่อว่า มอร์ติเมอร์ เมาส์ แต่ลิเลียน ภรรยาของวอลต์ แนะนำว่าชื่อ "มิกกี้" ฟังดูเป็นมิตรและน่ารักกว่า จึงกลายเป็นชื่อที่ใช้มาจนถึงทุกวันนี้</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ส่วนที่ 3: สิ่งที่จะได้พบในเว็บไซต์ -->
+    <div class="card">
+      <span class="eyebrow">03 · ภายในเว็บไซต์</span>
+      <h2>สิ่งที่คุณจะได้พบ</h2>
+      <p>เนื้อหาถูกจัดแบ่งเป็นสัดส่วนเพื่อให้เพลิดเพลินไปกับโลกของมิกกี้เมาส์ได้อย่างเต็มที่:</p>
+      <ul class="feature-list">
+        <li>
+          <span class="icon">🎞️</span>
+          <div><strong>ไทม์ไลน์ประวัติศาสตร์</strong><span class="desc">วิวัฒนาการลายเส้นของมิกกี้ตั้งแต่อดีตจนถึงปัจจุบัน</span></div>
+        </li>
+        <li>
+          <span class="icon">💡</span>
+          <div><strong>เกร็ดความรู้ (Trivia)</strong><span class="desc">เรื่องลับ ๆ ที่คุณอาจไม่เคยรู้ เช่น ทำไมมิกกี้ต้องใส่ถุงมือสีขาว</span></div>
+        </li>
+        <li>
+          <span class="icon">🎨</span>
+          <div><strong>คลังภาพและแอนิเมชัน</strong><span class="desc">รวมผลงานคลาสสิกที่หาชมได้ยาก</span></div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    Project Animated History © 2026 · Created with <span class="heart">♥</span> for Mickey Mouse Fans
+  </footer>
+
+</body>
+</html>
